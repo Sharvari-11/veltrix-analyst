@@ -1,0 +1,15 @@
+# Core (all open source). Versions pinned to the ones this was developed/tested with.
+pdfplumber==0.11.10
+python-docx==1.2.0
+PyYAML==6.0.3
+numpy>=1.26
+pandas>=2.2
+rank-bm25==0.2.2
+requests>=2.31
+plotly>=5.22
+streamlit>=1.50
+reportlab>=4.0
+openpyxl>=3.1
+pytest>=8.0
+# Optional but recommended: dense embeddings (hybrid retrieval). Without it the system runs BM25-only.
+sentence-transformers>=3.0

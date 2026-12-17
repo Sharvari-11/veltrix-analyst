@@ -1,0 +1,27 @@
+# Editable vocabulary: maps the many ways documents name things onto one canonical name.
+# Unknown names still work (they are kept as written and flagged in the ingestion report).
+regions:
+  North: [north]
+  South: [south]
+  West: [west]
+  East: [east]
+
+metrics:
+  revenue:        {display: Revenue,            aliases: [revenue, sales, turnover, net revenue]}
+  complaints:     {display: Service complaints, aliases: [complaints, complaint, service complaints, customer complaints, tickets], lower_is_better: true}
+  gross_margin:   {display: Gross margin,       aliases: [gross margin, margin]}
+  units_sold:     {display: Units sold,         aliases: [units sold, units, volume]}
+
+# Table first-column headers that mean "each row is a metric" (rather than an entity such as a region)
+metric_row_headers: [measure, measures, metric, metrics, kpi, indicator, item]
+
+# Used when a question asks about growth / ranking but names no metric ("which region grew fastest?")
+growth_default_metric: revenue
+
+# Extra words added to keyword search (not to the dense search)
+synonyms:
+  plan: [strategy, expansion]
+  strategy: [plan]
+  complaint: [ticket]
+  grew: [growth, led]
+  why: [driver, helped, because]

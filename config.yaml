@@ -1,0 +1,38 @@
+# All tunables live here. Nothing below requires a code change.
+paths:
+  docs_dir: data/docs
+  # Any folder with one of these names (anywhere in the path) makes everything under it Leadership-only.
+  restricted_folders: [restricted]
+  db_path: data/index/veltrix.db
+  vocab: data/vocab.yaml
+  overrides: data/overrides.yaml
+
+llm:
+  provider: ollama            # ollama | openai_compat | extractive (offline, no model)
+  model: llama3.1:8b
+  base_url: http://localhost:11434
+  api_key_env: LLM_API_KEY    # only used by openai_compat (Groq, Gemini-compat, LM Studio, vLLM ...)
+  temperature: 0.0
+  num_ctx: 4096
+  max_tokens: 500
+  timeout_s: 120
+
+embeddings:
+  enabled: true               # falls back to BM25-only if the model cannot be loaded
+  model: BAAI/bge-small-en-v1.5
+
+chunking:
+  max_chars: 1200
+
+retrieval:
+  top_k: 6
+  candidate_pool: 20
+  rrf_k: 60
+  draft_penalty: 0.3          # score multiplier for draft / superseded documents
+  not_found_min_missing_terms: 2
+  not_found_min_missing_ratio: 0.5
+
+qa:
+  history_turns: 3
+  cache_size: 128
+  max_retries: 1

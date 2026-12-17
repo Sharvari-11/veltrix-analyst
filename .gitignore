@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+data/index/*.db
+data/index/*.json
+data/index/*.npy
+.pytest_cache/
+eval/results/

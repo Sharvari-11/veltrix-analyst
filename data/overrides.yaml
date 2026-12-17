@@ -1,0 +1,7 @@
+# Optional corrections, keyed by file path relative to data/docs. EMPTY by default - the system
+# runs without it. Supported keys: title, doc_date (YYYY-MM-DD), status (final|draft), access (restricted only).
+# 'access' can only TIGHTEN access (make a document leadership-only). To loosen, move the file's folder.
+# Example:
+# q2_review_v09.docx:
+#   status: draft
+{}
